@@ -4,7 +4,7 @@
 import { createGame, say } from './state.js';
 import { SPOTS } from './species.js';
 import {
-  buyGear, dismissCatch, nextDay, pressAction, releaseCast, sellBasket, updateGame,
+  buyGear, dismissCatch, newQuest, nextDay, pressAction, releaseCast, sellBasket, updateGame,
 } from './logic.js';
 import { H, W, drawScene } from './render.js';
 import { drawUI } from './ui.js';
@@ -15,6 +15,7 @@ const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const status = document.getElementById('status');
 const state = createGame();
+newQuest(state);
 const shotMode = new URLSearchParams(location.search).get('shot');
 applyShot(state, shotMode);
 
